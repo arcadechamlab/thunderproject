@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevLabs: Interactive Frontend Learning Platform</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">DL</div>
+        <div class="logo-text">DevLabs</div>
+      </div>
+      <nav class="sidebar-menu">
+        <!-- JavaScript Menu Group -->
+        <div class="sidebar-menu-group" id="menu-group-js">
+          <div class="menu-section-title">Lecture Modules</div>
+          <a class="menu-item active" data-view="lecture-1">
+            <span class="menu-item-icon">1</span>
+            <span>01. Introduction</span>
+          </a>
+          <a class="menu-item" data-view="lecture-2">
+            <span class="menu-item-icon">2</span>
+            <span>02. Data Types</span>
+          </a>
+          <a class="menu-item" data-view="lecture-3">
+            <span class="menu-item-icon">3</span>
+            <span>03. Operators</span>
+          </a>
+          <a class="menu-item" data-view="lecture-4">
+            <span class="menu-item-icon">4</span>
+            <span>04. Loops & Math</span>
+          </a>
+
+          <div class="menu-section-title">Visual Labs</div>
+          <a class="menu-item" data-view="lab-sandbox">
+            <span class="menu-item-icon">💻</span>
+            <span>Code Sandbox</span>
+          </a>
+          <a class="menu-item" data-view="lab-ieee754">
+            <span class="menu-item-icon">🔢</span>
+            <span>IEEE-754 Floating Lab</span>
+          </a>
+          <a class="menu-item" data-view="lab-valref">
+            <span class="menu-item-icon">🔗</span>
+            <span>Memory Explorer</span>
+          </a>
+          <a class="menu-item" data-view="lab-coercion">
+            <span class="menu-item-icon">⚖️</span>
+            <span>Coercion Tree</span>
+          </a>
+          <a class="menu-item" data-view="lab-hoist">
+            <span class="menu-item-icon">⏳</span>
+            <span>Hoisting & TDZ</span>
+          </a>
+        </div>
+
+        <!-- HTML Menu Group -->
+        <div class="sidebar-menu-group" id="menu-group-html" style="display: none;">
+          <div class="menu-section-title">HTML Modules</div>
+          <a class="menu-item" data-view="html-intro">
+            <span class="menu-item-icon">📄</span>
+            <span>01. HTML Basics</span>
+          </a>
+          <a class="menu-item" data-view="html-semantic">
+            <span class="menu-item-icon">🏷️</span>
+            <span>02. Semantic HTML</span>
+          </a>
+          <a class="menu-item" data-view="html-tables">
+            <span class="menu-item-icon">📊</span>
+            <span>03. Tables & Lists</span>
+          </a>
+          <a class="menu-item" data-view="html-forms">
+            <span class="menu-item-icon">📝</span>
+            <span>04. Forms & Media</span>
+          </a>
+          
+          <div class="menu-section-title">Visual Labs</div>
+          <a class="menu-item" data-view="html-tree">
+            <span class="menu-item-icon">🌳</span>
+            <span>DOM Tree Lab</span>
+          </a>
+        </div>
+
+        <!-- CSS Menu Group -->
+        <div class="sidebar-menu-group" id="menu-group-css" style="display: none;">
+          <div class="menu-section-title">CSS Modules</div>
+          <a class="menu-item" data-view="css-basics">
+            <span class="menu-item-icon">🎨</span>
+            <span>01. CSS Basics</span>
+          </a>
+          <a class="menu-item" data-view="css-boxmodel">
+            <span class="menu-item-icon">⏹️</span>
+            <span>02. Box Model</span>
+          </a>
+          <a class="menu-item" data-view="css-flexbox">
+            <span class="menu-item-icon">↔️</span>
+            <span>03. Flexbox Layout</span>
+          </a>
+          <a class="menu-item" data-view="css-grid">
+            <span class="menu-item-icon">🔢</span>
+            <span>04. Grid Layout</span>
+          </a>
+          <a class="menu-item" data-view="css-animations">
+            <span class="menu-item-icon">🎬</span>
+            <span>05. Transitions & Anim</span>
+          </a>
+          
+          <div class="menu-section-title">Visual Labs</div>
+          <a class="menu-item" data-view="css-box">
+            <span class="menu-item-icon">📦</span>
+            <span>Box Model Lab</span>
+          </a>
+          <a class="menu-item" data-view="css-flexbox-lab">
+            <span class="menu-item-icon">⚡</span>
+            <span>Flexbox Lab</span>
+          </a>
+          <a class="menu-item" data-view="css-anim-lab">
+            <span class="menu-item-icon">💫</span>
+            <span>Animations Lab</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- App Content Wrapper -->
+    <div class="app-container">
+      <!-- Sticky Top Header -->
+      <header class="header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 12px;">
+          <button class="theme-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle Sidebar" style="width: 38px; height: 38px;">
+            <span class="theme-icon" style="font-size: 1.25rem;">☰</span>
+          </button>
+          <span class="header-logo-text" style="font-weight: 800; font-size: 1.25rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; user-select: none;">DevLabs</span>
+        </div>
+        
+        <!-- Extensible Technology Tabs -->
+        <div class="tech-navbar">
+          <button class="tech-tab-btn" data-tech="html">html</button>
+          <button class="tech-tab-btn" data-tech="css">css</button>
+          <button class="tech-tab-btn active" data-tech="js">js</button>
+        </div>
+        
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="reset-sandbox-btn" style="font-size: 0.85rem; padding: 6px 12px; font-weight: 500;">Reset</button>
+          <!-- Circular Theme Switcher -->
+          <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark mode">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="main-content">
+        <!-- Dynamic Header Title shifted down -->
+        <div class="main-content-header" style="margin-bottom: 8px;">
+          <h1 id="current-view-title">01. Introduction to JavaScript</h1>
+        </div>
+        
+        <!-- ================= LECTURE 1 VIEW ================= -->
+        <section id="view-lecture-1" class="view-section active">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">The Story of JavaScript</h2>
+                <div class="lecture-meta">Lecture 1 • Key Concepts</div>
+              </div>
+              <div class="lecture-body" id="lecture-1-text">
+                <!-- Loaded dynamically by main.js -->
+              </div>
+            </div>
+            <!-- Inline Sandbox for Lecture 1 -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Lecture 1 Sandbox</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Try logging something to the console. Look at the speed difference and how errors behave compared to C++.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor" id="code-lecture-1" spellcheck="false">// Try running this code
+console.log("Hello from JavaScript!");
+console.log("We do not need main() functions here.");</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-secondary" id="clear-console-1">Clear</button>
+                <button class="btn btn-primary" id="run-code-1">Run Code</button>
+              </div>
+              <div class="console-output" id="console-lecture-1">
+                <div class="console-line system"><span class="console-prefix">></span>Console ready.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Quiz Section -->
+          <div class="quiz-container" id="quiz-lecture-1">
+            <!-- Loaded dynamically by main.js -->
+          </div>
+        </section>
+
+        <!-- ================= LECTURE 2 VIEW ================= -->
+        <section id="view-lecture-2" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Variables & Data Types</h2>
+                <div class="lecture-meta">Lecture 2 • Key Concepts</div>
+              </div>
+              <div class="lecture-body" id="lecture-2-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            <!-- Inline Playground: Var vs Let vs Const Scope -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Scope & Reassignment Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Execute code using const, let, and var. Observe errors when reassigning const or accessing TDZ.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor" id="code-lecture-2" spellcheck="false">// 1. Reassigning let vs const
+let age = 20;
+age = 21;
+console.log("Age is:", age);
+
+const birthYear = 2005;
+// birthYear = 2006; // Uncomment to see Assignment Error!
+console.log("Birth year is:", birthYear);</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-secondary" id="clear-console-2">Clear</button>
+                <button class="btn btn-primary" id="run-code-2">Run Code</button>
+              </div>
+              <div class="console-output" id="console-lecture-2">
+                <div class="console-line system"><span class="console-prefix">></span>Console ready.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Quiz Section -->
+          <div class="quiz-container" id="quiz-lecture-2">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= LECTURE 3 VIEW ================= -->
+        <section id="view-lecture-3" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Operators & Comparisons</h2>
+                <div class="lecture-meta">Lecture 3 • Key Concepts</div>
+              </div>
+              <div class="lecture-body" id="lecture-3-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            <!-- Inline Playground: Double vs Triple Equals -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Equality Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Run strict vs loose equality checks. Observe type coercion rules live!
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor" id="code-lecture-3" spellcheck="false">// Compare number and string
+console.log("7 == '7' is:", 7 == '7');   // true (coerced)
+console.log("7 === '7' is:", 7 === '7'); // false (strict)
+
+// Falsy value comparisons
+console.log("0 == false is:", 0 == false);
+console.log("0 === false is:", 0 === false);
+
+// Floating point accuracy
+console.log("0.1 + 0.2 is:", 0.1 + 0.2);
+console.log("0.1 + 0.2 === 0.3 is:", (0.1 + 0.2) === 0.3);</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-secondary" id="clear-console-3">Clear</button>
+                <button class="btn btn-primary" id="run-code-3">Run Code</button>
+              </div>
+              <div class="console-output" id="console-lecture-3">
+                <div class="console-line system"><span class="console-prefix">></span>Console ready.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Quiz Section -->
+          <div class="quiz-container" id="quiz-lecture-3">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= LECTURE 4 VIEW ================= -->
+        <section id="view-lecture-4" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Loops, Strings & Math</h2>
+                <div class="lecture-meta">Lecture 4 • Key Concepts</div>
+              </div>
+              <div class="lecture-body" id="lecture-4-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            <!-- Inline Playground: Loops & String Immutability -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Loops & Strings Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Inspect loops, Math functions, and string operations.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor" id="code-lecture-4" spellcheck="false">// 1. A basic loop
+for (let i = 1; i <= 3; i++) {
+  console.log("Loop iteration:", i);
+}
+
+// 2. String immutability
+let word = "alex";
+word[0] = "A"; // fails silently
+console.log("Original word is still:", word);
+console.log("Uppercase version is:", word.toUpperCase());
+
+// 3. Random Math
+let dice = Math.floor(Math.random() * 6) + 1;
+console.log("Random dice roll:", dice);</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-secondary" id="clear-console-4">Clear</button>
+                <button class="btn btn-primary" id="run-code-4">Run Code</button>
+              </div>
+              <div class="console-output" id="console-lecture-4">
+                <div class="console-line system"><span class="console-prefix">></span>Console ready.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Interactive Labs Grid for Loops, Math, Strings -->
+          <div class="content-grid" style="margin-top: 32px;">
+            <!-- Math.random visualizer -->
+            <div class="glass-panel sandbox-card" id="math-random-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Math.random() Formula Simulator</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Learn how the random integer formula converts a decimal between 0 and 1 into a safe whole number range step-by-step.
+              </p>
+              <div class="ieee-input-group" style="margin-bottom: 16px;">
+                <label for="random-min" style="font-size:0.9rem;">Min:</label>
+                <input type="number" id="random-min" class="ieee-input" value="1" style="width: 70px; padding: 6px 10px;" />
+                <label for="random-max" style="font-size:0.9rem;">Max:</label>
+                <input type="number" id="random-max" class="ieee-input" value="10" style="width: 70px; padding: 6px 10px;" />
+                <button class="btn btn-primary" id="btn-roll-random">Generate</button>
+              </div>
+              <div class="ieee-explanation" id="random-math-steps" style="font-family: var(--font-mono); font-size: 0.85rem; gap: 8px;">
+                Click "Generate" to simulate the formula execution.
+              </div>
+            </div>
+            
+            <!-- String Immutability visualizer -->
+            <div class="glass-panel sandbox-card" id="string-immutability-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">String Immutability Visualizer</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Primitives like strings cannot be changed in-place. See how memory behaves when you try to modify or manipulate them.
+              </p>
+              <div class="ieee-input-group" style="margin-bottom: 16px;">
+                <input type="text" id="string-input" class="ieee-input" value="alex" style="width: 140px; text-align: left; padding: 8px 12px;" />
+                <button class="btn btn-secondary" id="btn-str-modify">name[0] = 'A'</button>
+                <button class="btn btn-primary" id="btn-str-upper">toUpperCase()</button>
+              </div>
+              <div class="memory-canvas" style="min-height: 180px; flex-direction: column; justify-content: center; gap: 16px;">
+                <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+                  <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-dark); margin-bottom: 4px;">Original string (Stack)</div>
+                  <div style="display:flex; gap: 8px;" id="str-original-box"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; width:100%; display:none;" id="str-result-wrapper">
+                  <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-dark); margin-bottom: 4px;" id="str-result-label">Resulting string</div>
+                  <div style="display:flex; gap: 8px;" id="str-result-box"></div>
+                </div>
+              </div>
+              <div class="console-output" id="str-console-out" style="min-height: 60px; font-size: 0.85rem;">
+                <div class="console-line system"><span class="console-prefix">></span>Interactive visualizer active.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Section -->
+          <div class="quiz-container" id="quiz-lecture-4">
+            <!-- Loaded dynamically by main.js -->
+          </div>
+        </section>
+
+        <!-- ================= HTML BASICS VIEW ================= -->
+        <section id="view-html-intro" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">HTML5 Basics</h2>
+                <div class="lecture-meta">HTML Modules • Lecture 1</div>
+              </div>
+              <div class="lecture-body" id="html-intro-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- HTML Live Sandbox -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">HTML Live Preview</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Write and test HTML live! Try adding headings, paragraphs, or lists.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor html-editor-input" data-target="preview-html-intro" spellcheck="false"><h1>Welcome to HTML5!</h1>
+<p>Try editing this text or adding a <strong>strong tag</strong>.</p></textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary html-run-btn" data-editor="preview-html-intro">Run Code</button>
+              </div>
+              <div class="console-output html-preview-output" id="preview-html-intro" style="min-height: 120px; display: block; overflow: auto;">
+                <h1>Welcome to HTML5!</h1>
+                <p>Try editing this text or adding a <strong>strong tag</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-html-intro">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= SEMANTIC HTML VIEW ================= -->
+        <section id="view-html-semantic" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Semantic HTML</h2>
+                <div class="lecture-meta">HTML Modules • Lecture 2</div>
+              </div>
+              <div class="lecture-body" id="html-semantic-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- HTML Live Sandbox -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Semantic Structure Sandbox</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Practice writing semantic structures like article, nav, header, and section.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor html-editor-input" data-target="preview-html-semantic" spellcheck="false"><article style="border: 1px dashed var(--primary); padding: 12px; border-radius: var(--border-radius-sm);">
+  <h2>Great Article</h2>
+  <p>Written inside an article semantic block.</p>
+</article></textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary html-run-btn" data-editor="preview-html-semantic">Run Code</button>
+              </div>
+              <div class="console-output html-preview-output" id="preview-html-semantic" style="min-height: 120px; display: block; overflow: auto;">
+                <article style="border: 1px dashed var(--primary); padding: 12px; border-radius: var(--border-radius-sm);">
+                  <h2>Great Article</h2>
+                  <p>Written inside an article semantic block.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-html-semantic">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= TABLES & LISTS VIEW ================= -->
+        <section id="view-html-tables" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Tables & Lists</h2>
+                <div class="lecture-meta">HTML Modules • Lecture 3</div>
+              </div>
+              <div class="lecture-body" id="html-tables-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- HTML Live Sandbox -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Lists & Tables Sandbox</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Build structures using unordered lists (ul) or tables.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor html-editor-input" data-target="preview-html-tables" spellcheck="false"><ul>
+  <li>Apples</li>
+  <li>Bananas</li>
+</ul>
+<table border="1" style="border-collapse: collapse; width: 100%; border-color: var(--border-color); text-align: left;">
+  <tr>
+    <th style="padding: 6px;">Product</th>
+    <th style="padding: 6px;">Price</th>
+  </tr>
+  <tr>
+    <td style="padding: 6px;">Item A</td>
+    <td style="padding: 6px;">$10</td>
+  </tr>
+</table></textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary html-run-btn" data-editor="preview-html-tables">Run Code</button>
+              </div>
+              <div class="console-output html-preview-output" id="preview-html-tables" style="min-height: 120px; display: block; overflow: auto;">
+                <ul>
+                  <li>Apples</li>
+                  <li>Bananas</li>
+                </ul>
+                <table border="1" style="border-collapse: collapse; width: 100%; border-color: var(--border-color); text-align: left;">
+                  <tr>
+                    <th style="padding: 6px;">Product</th>
+                    <th style="padding: 6px;">Price</th>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px;">Item A</td>
+                    <td style="padding: 6px;">$10</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-html-tables">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= FORMS & MEDIA VIEW ================= -->
+        <section id="view-html-forms" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Forms & Media</h2>
+                <div class="lecture-meta">HTML Modules • Lecture 4</div>
+              </div>
+              <div class="lecture-body" id="html-forms-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- HTML Live Sandbox -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Form Input Sandbox</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Design forms, buttons, inputs, or media links.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor html-editor-input" data-target="preview-html-forms" spellcheck="false"><div style="display: flex; flex-direction: column; gap: 8px;">
+  <input type="text" placeholder="Enter Username" style="padding: 8px 12px; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: var(--border-radius-sm);" />
+  <button style="padding: 8px 16px; background: var(--primary); border: none; color: #fff; font-weight: 600; border-radius: var(--border-radius-sm); cursor: pointer;">Register</button>
+</div></textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary html-run-btn" data-editor="preview-html-forms">Run Code</button>
+              </div>
+              <div class="console-output html-preview-output" id="preview-html-forms" style="min-height: 120px; display: block; overflow: auto;">
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <input type="text" placeholder="Enter Username" style="padding: 8px 12px; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: var(--border-radius-sm);" />
+                  <button style="padding: 8px 16px; background: var(--primary); border: none; color: #fff; font-weight: 600; border-radius: var(--border-radius-sm); cursor: pointer;">Register</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-html-forms">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= DOM TREE LAB VIEW ================= -->
+        <section id="view-html-tree" class="view-section">
+          <div class="glass-panel sandbox-card" style="width: 100%; max-width: 900px; margin: 0 auto;">
+            <div class="sandbox-header">
+              <h3 class="sandbox-title">DOM Node Tree Visualizer</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+              Inspect how nested HTML tags build a structured DOM Tree. Click elements to highlight them in the layout preview.
+            </p>
+            <div class="memory-canvas" style="min-height: 250px; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 16px; padding: 16px;">
+              <!-- Nested HTML tree -->
+              <div style="font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); background: rgba(0,0,0,0.2); padding: 12px; border-radius: var(--border-radius-md);">
+                <div style="cursor: pointer;" class="dom-node-btn" data-target="dom-page">&lt;<span style="color: var(--secondary);">div</span> class="page"&gt;
+                  <div style="margin-left: 20px; cursor: pointer;" class="dom-node-btn" data-target="dom-header">&lt;<span style="color: var(--primary);">header</span>&gt;
+                    <div style="margin-left: 20px; cursor: pointer;" class="dom-node-btn" data-target="dom-logo">&lt;<span style="color: var(--accent);">span</span> class="logo"&gt;Logo&lt;/<span style="color: var(--accent);">span</span>&gt;</div>
+                  &lt;/<span style="color: var(--primary);">header</span>&gt;</div>
+                  <div style="margin-left: 20px; cursor: pointer;" class="dom-node-btn" data-target="dom-main">&lt;<span style="color: var(--primary);">main</span>&gt;
+                    <div style="margin-left: 20px; cursor: pointer;" class="dom-node-btn" data-target="dom-heading">&lt;<span style="color: var(--secondary);">h1</span>&gt;Hello World&lt;/<span style="color: var(--secondary);">h1</span>&gt;</div>
+                    <div style="margin-left: 20px; cursor: pointer;" class="dom-node-btn" data-target="dom-text">&lt;<span style="color: var(--secondary);">p</span>&gt;This is a text paragraph.&lt;/<span style="color: var(--secondary);">p</span>&gt;</div>
+                  &lt;/<span style="color: var(--primary);">main</span>&gt;</div>
+                &lt;/div&gt;</div>
+              </div>
+              <!-- Visual Preview Panel -->
+              <div id="dom-layout-preview" style="border: 1px solid var(--border-color); background: rgba(255,255,255,0.01); border-radius: var(--border-radius-md); padding: 12px; min-height: 120px; display: flex; flex-direction: column; gap: 8px; transition: var(--transition-smooth);">
+                <div id="preview-header" style="border: 1px dashed var(--border-color); padding: 6px; border-radius: var(--border-radius-sm); display: flex; justify-content: space-between; transition: var(--transition-smooth);">
+                  <span id="preview-logo" style="font-weight: 700; border: 1px dotted transparent; padding: 2px 4px; transition: var(--transition-smooth);">MyWebsite</span>
+                  <nav style="color: var(--text-dark); font-size:0.75rem;">Menu</nav>
+                </div>
+                <div id="preview-main" style="border: 1px dashed var(--border-color); padding: 10px; border-radius: var(--border-radius-sm); display: flex; flex-direction: column; gap: 6px; flex: 1; transition: var(--transition-smooth);">
+                  <h4 id="preview-heading" style="margin: 0; font-size: 1rem; border: 1px dotted transparent; padding: 2px; width: fit-content; transition: var(--transition-smooth);">Hello World</h4>
+                  <p id="preview-text" style="font-size: 0.75rem; color: var(--text-muted); margin: 0; border: 1px dotted transparent; padding: 2px; transition: var(--transition-smooth);">This is a text paragraph.</p>
+                </div>
+              </div>
+            </div>
+            <div class="console-output" id="dom-console" style="min-height: 50px; font-size: 0.85rem;">
+              <div class="console-line system"><span class="console-prefix">></span>Interactive HTML DOM visualizer active. Click tags above to inspect layout.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CSS BASICS VIEW ================= -->
+        <section id="view-css-basics" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">CSS Basics</h2>
+                <div class="lecture-meta">CSS Modules • Lecture 1</div>
+              </div>
+              <div class="lecture-body" id="css-basics-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- CSS Live Selector Playground -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">CSS Style Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Write CSS declarations and watch them style the container.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor css-editor-input" data-target="preview-css-basics" spellcheck="false">.target-box {
+  background: var(--secondary);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  color: white;
+  text-align: center;
+  box-shadow: var(--shadow-glow);
+}</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary css-run-btn" data-editor="preview-css-basics">Apply Styles</button>
+              </div>
+              <div class="console-output css-preview-output" id="preview-css-basics" style="min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: auto; position: relative;">
+                <style class="dynamic-style-block"></style>
+                <div class="target-box" style="transition: var(--transition-smooth); width: 100%;">Styling Target Box</div>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-css-basics">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= CSS BOX MODEL LECTURE VIEW ================= -->
+        <section id="view-css-boxmodel" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">The CSS Box Model</h2>
+                <div class="lecture-meta">CSS Modules • Lecture 2</div>
+              </div>
+              <div class="lecture-body" id="css-boxmodel-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- CSS Live Playground -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Box Model CSS Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Change padding, margin, or border style live!
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor css-editor-input" data-target="preview-css-boxmodel" spellcheck="false">.target-box {
+  padding: 20px;
+  border: 4px dashed var(--primary);
+  margin: 10px;
+  background-color: rgba(var(--primary-rgb), 0.03);
+}</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary css-run-btn" data-editor="preview-css-boxmodel">Apply Styles</button>
+              </div>
+              <div class="console-output css-preview-output" id="preview-css-boxmodel" style="min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: auto; position: relative;">
+                <style class="dynamic-style-block"></style>
+                <div class="target-box" style="transition: var(--transition-smooth); width: 100%; text-align: center;">Box Model Preview</div>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-css-boxmodel">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= CSS FLEXBOX LECTURE VIEW ================= -->
+        <section id="view-css-flexbox" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">CSS Flexbox Layout</h2>
+                <div class="lecture-meta">CSS Modules • Lecture 3</div>
+              </div>
+              <div class="lecture-body" id="css-flexbox-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- CSS Live Playground -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Flex Direction & Alignment</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Configure flex layout properties below.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor css-editor-input" data-target="preview-css-flexbox" spellcheck="false">.target-box {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary css-run-btn" data-editor="preview-css-flexbox">Apply Styles</button>
+              </div>
+              <div class="console-output css-preview-output" id="preview-css-flexbox" style="min-height: 120px; display: block; overflow: auto; position: relative;">
+                <style class="dynamic-style-block"></style>
+                <div class="target-box" style="transition: var(--transition-smooth); height: 100%; min-height: 100px; border: 1px dashed var(--border-color); padding: 8px;">
+                  <div style="background: var(--primary); padding: 10px 20px; border-radius: var(--border-radius-sm); font-weight: bold;">1</div>
+                  <div style="background: var(--secondary); padding: 10px 20px; border-radius: var(--border-radius-sm); font-weight: bold;">2</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-css-flexbox">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= CSS GRID LECTURE VIEW ================= -->
+        <section id="view-css-grid" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">CSS Grid Layout</h2>
+                <div class="lecture-meta">CSS Modules • Lecture 4</div>
+              </div>
+              <div class="lecture-body" id="css-grid-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- CSS Live Playground -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Grid Templates Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Define grid columns and gap spacing properties.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor css-editor-input" data-target="preview-css-grid" spellcheck="false">.target-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary css-run-btn" data-editor="preview-css-grid">Apply Styles</button>
+              </div>
+              <div class="console-output css-preview-output" id="preview-css-grid" style="min-height: 120px; display: block; overflow: auto; position: relative;">
+                <style class="dynamic-style-block"></style>
+                <div class="target-box" style="transition: var(--transition-smooth); border: 1px dashed var(--border-color); padding: 8px;">
+                  <div style="background: var(--primary); padding: 15px; text-align: center; border-radius: var(--border-radius-sm); font-weight: bold;">Col A</div>
+                  <div style="background: var(--secondary); padding: 15px; text-align: center; border-radius: var(--border-radius-sm); font-weight: bold;">Col B</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-css-grid">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= CSS ANIMATIONS LECTURE VIEW ================= -->
+        <section id="view-css-animations" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Transitions & Animations</h2>
+                <div class="lecture-meta">CSS Modules • Lecture 5</div>
+              </div>
+              <div class="lecture-body" id="css-animations-text">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- CSS Live Playground -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Transition Hover Playground</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">
+                Write hover transition rules and hover over the element.
+              </p>
+              <div class="code-editor-container">
+                <textarea class="code-editor css-editor-input" data-target="preview-css-animations" spellcheck="false">.target-box {
+  background-color: var(--primary);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.4s ease;
+}
+.target-box:hover {
+  transform: scale(1.15) rotate(5deg);
+  background-color: var(--secondary);
+}</textarea>
+              </div>
+              <div class="sandbox-actions">
+                <button class="btn btn-primary css-run-btn" data-editor="preview-css-animations">Apply Styles</button>
+              </div>
+              <div class="console-output css-preview-output" id="preview-css-animations" style="min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: auto; position: relative;">
+                <style class="dynamic-style-block"></style>
+                <div class="target-box" style="padding: 20px; border-radius: var(--border-radius-md); font-weight: bold; text-align: center; cursor: pointer; min-width: 140px; box-shadow: var(--shadow-glow);">Hover Me</div>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-container" id="quiz-css-animations">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= CSS BOX MODEL LAB VIEW ================= -->
+        <section id="view-css-box" class="view-section">
+          <div class="glass-panel sandbox-card" style="width: 100%; max-width: 900px; margin: 0 auto;">
+            <div class="sandbox-header">
+              <h3 class="sandbox-title">Box Model Interactive Lab</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+              Change values below to visualize how padding, border, and margin affect element spacing in the Box Model.
+            </p>
+            <!-- Sliders -->
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+              <div style="display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.02); padding: 4px 8px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm);">
+                <label for="box-margin" style="font-size: 0.8rem; color: var(--danger); font-weight:600;">Margin:</label>
+                <input type="range" id="box-margin" min="0" max="40" value="15" style="width: 70px;" />
+                <span id="lbl-box-margin" style="font-family: var(--font-mono); font-size: 0.8rem; min-width: 28px;">15px</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.02); padding: 4px 8px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm);">
+                <label for="box-border" style="font-size: 0.8rem; color: var(--warning); font-weight:600;">Border:</label>
+                <input type="range" id="box-border" min="0" max="15" value="4" style="width: 70px;" />
+                <span id="lbl-box-border" style="font-family: var(--font-mono); font-size: 0.8rem; min-width: 28px;">4px</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.02); padding: 4px 8px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm);">
+                <label for="box-padding" style="font-size: 0.8rem; color: var(--accent); font-weight:600;">Padding:</label>
+                <input type="range" id="box-padding" min="0" max="40" value="20" style="width: 70px;" />
+                <span id="lbl-box-padding" style="font-family: var(--font-mono); font-size: 0.8rem; min-width: 28px;">20px</span>
+              </div>
+            </div>
+            
+            <!-- Box Model Visual Canvas -->
+            <div class="memory-canvas" style="min-height: 220px; align-items: center; justify-content: center; padding: 10px;">
+              <!-- Margin Box -->
+              <div id="model-margin" style="background-color: rgba(239, 68, 68, 0.08); border: 1px dashed var(--danger); border-radius: var(--border-radius-md); padding: 15px; transition: padding 0.3s ease; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 280px; position: relative;">
+                <span style="position: absolute; left: 6px; top: 4px; font-size: 0.65rem; color: var(--danger); font-weight: 700; text-transform: uppercase;">Margin</span>
+                
+                <!-- Border Box -->
+                <div id="model-border" style="background-color: rgba(245, 158, 11, 0.08); border: 4px solid var(--warning); border-radius: var(--border-radius-md); padding: 20px; transition: padding 0.3s ease, border-width 0.3s ease; display: flex; align-items: center; justify-content: center; width: 100%; position: relative;">
+                  <span style="position: absolute; left: 6px; top: 4px; font-size: 0.65rem; color: var(--warning); font-weight: 700; text-transform: uppercase;">Border</span>
+                  
+                  <!-- Padding Box -->
+                  <div id="model-padding" style="background-color: rgba(16, 185, 129, 0.08); border: 1px dashed var(--accent); border-radius: var(--border-radius-sm); padding: 20px; transition: padding 0.3s ease; display: flex; align-items: center; justify-content: center; width: 100%; position: relative;">
+                    <span style="position: absolute; left: 6px; top: 4px; font-size: 0.65rem; color: var(--accent); font-weight: 700; text-transform: uppercase;">Padding</span>
+                    
+                    <!-- Content Box -->
+                    <div id="model-content" style="background-color: var(--primary); color: #fff; padding: 12px; border-radius: var(--border-radius-sm); text-align: center; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; width: 100%; box-shadow: var(--shadow-glow);">
+                      CONTENT<br>100x60
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAB: CSS FLEXBOX PLAYGROUND ================= -->
+        <section id="view-css-flexbox-lab" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Flexbox Interactive Sandbox</h2>
+                <div class="lecture-meta">Visual Lab • 1-Dimensional Alignment</div>
+              </div>
+              <div class="lecture-body">
+                <p>
+                  Flexbox arranges elements in rows or columns and controls spacing and alignment automatically. Use the selectors on the right to toggle rules live and see items adjust with CSS transitions.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="flex-direction-select" style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">flex-direction:</label>
+                    <select id="flex-direction-select" class="coercion-select" style="width: 100%; padding: 8px;">
+                      <option value="row">row (default)</option>
+                      <option value="row-reverse">row-reverse</option>
+                      <option value="column">column</option>
+                      <option value="column-reverse">column-reverse</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="justify-content-select" style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">justify-content:</label>
+                    <select id="justify-content-select" class="coercion-select" style="width: 100%; padding: 8px;">
+                      <option value="flex-start">flex-start (default)</option>
+                      <option value="center">center</option>
+                      <option value="flex-end">flex-end</option>
+                      <option value="space-between">space-between</option>
+                      <option value="space-around">space-around</option>
+                      <option value="space-evenly">space-evenly</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="align-items-select" style="font-size: 0.85rem; font-weight: 600; color: var(--accent);">align-items:</label>
+                    <select id="align-items-select" class="coercion-select" style="width: 100%; padding: 8px;">
+                      <option value="flex-start">flex-start</option>
+                      <option value="center" selected>center</option>
+                      <option value="flex-end">flex-end</option>
+                      <option value="stretch">stretch</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="flex-wrap-select" style="font-size: 0.85rem; font-weight: 600; color: var(--warning);">flex-wrap:</label>
+                    <select id="flex-wrap-select" class="coercion-select" style="width: 100%; padding: 8px;">
+                      <option value="nowrap">nowrap (default)</option>
+                      <option value="wrap">wrap</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <label for="flex-gap-range" style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">gap:</label>
+                      <span id="lbl-flex-gap" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--secondary);">16px</span>
+                    </div>
+                    <input type="range" id="flex-gap-range" min="0" max="40" step="4" value="16" style="width: 100%;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Flex Container Canvas -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Flex Container Canvas</h3>
+              </div>
+              <div id="flex-canvas-container" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; flex-wrap: nowrap; border: 1px dashed var(--border-color); background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md); min-height: 240px; padding: 16px; gap: 16px; transition: all 0.4s ease;">
+                <div class="flex-box-item" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); width: 60px; height: 60px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; box-shadow: var(--shadow-glow); transition: all 0.3s ease;">A</div>
+                <div class="flex-box-item" style="background: linear-gradient(135deg, var(--secondary), #701a75); width: 60px; height: 60px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; box-shadow: var(--shadow-glow); transition: all 0.3s ease;">B</div>
+                <div class="flex-box-item" style="background: linear-gradient(135deg, var(--accent), var(--accent-dark)); width: 60px; height: 60px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; box-shadow: var(--shadow-accent-glow); transition: all 0.3s ease;">C</div>
+              </div>
+              <div class="code-editor-container" style="margin-top: 12px;">
+                <pre class="code-block-output" id="flex-generated-code">.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+}</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAB: CSS TRANSITIONS & ANIMATIONS ================= -->
+        <section id="view-css-anim-lab" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Transitions & Animations Lab</h2>
+                <div class="lecture-meta">Visual Lab • Interactive Physics Canvas</div>
+              </div>
+              <div class="lecture-body">
+                <p>
+                  Visualize transitions and keyframe animations live. Choose an easing profile or animation keyframe, adjust the duration speed slider, and click the trigger buttons to run.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="anim-easing-select" style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">Transition Easing (cubic-bezier):</label>
+                    <select id="anim-easing-select" class="coercion-select" style="width: 100%; padding: 8px;">
+                      <option value="linear">linear (0.0, 0.0, 1.0, 1.0)</option>
+                      <option value="ease" selected>ease (0.25, 0.1, 0.25, 1.0)</option>
+                      <option value="ease-in">ease-in (0.42, 0.0, 1.0, 1.0)</option>
+                      <option value="ease-out">ease-out (0.0, 0.0, 0.58, 1.0)</option>
+                      <option value="ease-in-out">ease-in-out (0.42, 0.0, 0.58, 1.0)</option>
+                      <option value="bounce-back">elastic bounce-back (0.68, -0.6, 0.32, 1.6)</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="anim-duration-range" style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">Duration Speed: <span id="lbl-anim-duration" style="font-family: var(--font-mono);">0.8s</span></label>
+                    <input type="range" id="anim-duration-range" min="0.2" max="3.0" step="0.1" value="0.8" style="width: 100%;" />
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="anim-keyframe-select" style="font-size: 0.85rem; font-weight: 600; color: var(--accent);">Keyframe Animations:</label>
+                    <select id="anim-keyframe-select" class="coercion-select" style="width: 100%; padding: 8px;">
+                      <option value="bounce">bounce (vertical elasticity)</option>
+                      <option value="pulse">pulse (glowing scale pulse)</option>
+                      <option value="spin">spin (3D rotation)</option>
+                      <option value="float">float (fluid floating drift)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Animation Stage Canvas -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Animation Stage</h3>
+              </div>
+              <div id="anim-stage-canvas" style="border: 1px dashed var(--border-color); background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md); min-height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 20px;">
+                <!-- Animated Ball -->
+                <div id="anim-target-element" style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); box-shadow: var(--shadow-glow); cursor: pointer; transform: translate(0, 0); transition: all 0.8s ease;"></div>
+              </div>
+              
+              <div class="sandbox-actions" style="margin-top: 12px; justify-content: center; gap: 12px;">
+                <button class="btn btn-primary" id="btn-trigger-transition">Run Transition Move</button>
+                <button class="btn btn-secondary" id="btn-toggle-animation">Toggle Keyframe loop</button>
+              </div>
+              
+              <div class="code-editor-container" style="margin-top: 12px;">
+                <pre class="code-block-output" style="font-size: 0.85rem;" id="anim-generated-code">.element {
+  transition: all 0.8s ease;
+}</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= LAB: STANDALONE SANDBOX ================= -->
+        <section id="view-lab-sandbox" class="view-section">
+          <div class="glass-panel sandbox-card" style="width: 100%;">
+            <div class="sandbox-header">
+              <h3 class="sandbox-title">Standalone Full Console Sandbox</h3>
+              <button class="btn btn-secondary" id="sandbox-clear-all">Clear Logs</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 12px;">
+              Write any JavaScript code here. You can declare functions, create objects, manipulate arrays, or run mathematical equations.
+            </p>
+            <div class="code-editor-container">
+              <textarea class="code-editor" id="code-lab-sandbox" style="height: 350px;" spellcheck="false">// Declaring a function
+function calculatePercentage(score, total) {
+  if (total === 0) return 0;
+  return (score / total) * 100;
+}
+
+// Creating a user object
+const user = {
+  name: "Developer",
+  rank: "Master",
+  skills: ["HTML", "CSS", "JavaScript"]
+};
+
+console.log("User percentage:", calculatePercentage(85, 100) + "%");
+console.log("User details:", JSON.stringify(user));
+</textarea>
+            </div>
+            <div class="sandbox-actions">
+              <button class="btn btn-primary" id="run-lab-sandbox" style="padding: 12px 30px; font-size: 1.05rem;">Run Script</button>
+            </div>
+            <div class="console-output" id="console-lab-sandbox" style="min-height: 200px; font-size: 0.95rem;">
+              <div class="console-line system"><span class="console-prefix">></span>Interactive terminal active.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAB: IEEE-754 FLOATING LAB ================= -->
+        <section id="view-lab-ieee754" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">IEEE-754 Binary Visualizer</h2>
+                <div class="lecture-meta">Visual Lab • Floating-Point Accuracy</div>
+              </div>
+              <div class="lecture-body">
+                <p>
+                  JavaScript represents all numbers as <strong>64-bit double-precision floats</strong> (IEEE-754). 
+                  Because computers store numbers in base-2 (binary), fractional numbers (like <code>0.1</code>) cannot be represented perfectly, creating tiny rounding errors.
+                </p>
+                <p>
+                  In this lab, you can see how 64 bits are broken down into:
+                </p>
+                <ul>
+                  <li><strong style="color: var(--danger);">Sign (1 bit):</strong> Determines positive (0) or negative (1).</li>
+                  <li><strong style="color: var(--warning);">Exponent (11 bits):</strong> Determines the scale of the number.</li>
+                  <li><strong style="color: var(--accent);">Mantissa / Fraction (52 bits):</strong> Holds the precision digits.</li>
+                </ul>
+                <p>
+                  <strong>Try it out:</strong> Input <code>0.1</code> or <code>0.2</code>, or toggle individual bits in the grid to see the value change in real-time. Note the infinite repeating binary sequences!
+                </p>
+              </div>
+            </div>
+            <div class="glass-panel ieee-container">
+              <div class="ieee-input-group">
+                <label for="ieee-val-input" style="font-weight: 600;">Input Number:</label>
+                <input type="number" step="any" id="ieee-val-input" class="ieee-input" value="0.1" />
+                <button class="btn btn-secondary" id="ieee-set-01">0.1</button>
+                <button class="btn btn-secondary" id="ieee-set-02">0.2</button>
+                <button class="btn btn-secondary" id="ieee-set-sum">0.1 + 0.2</button>
+              </div>
+              
+              <!-- Bits Visual Grid -->
+              <div class="bit-layout">
+                <div>
+                  <div class="bit-group-title" style="color: var(--danger);">Sign (1 bit)</div>
+                  <div class="bits-grid" id="grid-sign"></div>
+                </div>
+                <div>
+                  <div class="bit-group-title" style="color: var(--warning);">Exponent (11 bits)</div>
+                  <div class="bits-grid" id="grid-exponent"></div>
+                </div>
+                <div>
+                  <div class="bit-group-title" style="color: var(--accent);">Mantissa (Fraction - 52 bits)</div>
+                  <div class="bits-grid" id="grid-mantissa"></div>
+                </div>
+              </div>
+
+              <!-- Mathematical Breakdown -->
+              <div class="ieee-explanation">
+                <div class="ieee-formula" id="ieee-math-formula">
+                  Value = (-1)⁰ × 2⁻⁴ × 1.6000000000000000888178419700125
+                </div>
+                <div class="ieee-breakdown">
+                  <div class="breakdown-item">
+                    <span class="breakdown-label">Sign Bit</span>
+                    <span class="breakdown-val sign" id="val-sign">0</span>
+                  </div>
+                  <div class="breakdown-item">
+                    <span class="breakdown-label">Exponent (Unbiased)</span>
+                    <span class="breakdown-val exponent" id="val-exponent">-4</span>
+                  </div>
+                  <div class="breakdown-item">
+                    <span class="breakdown-label">Stored Value</span>
+                    <span class="breakdown-val mantissa" id="val-stored">0.1</span>
+                  </div>
+                </div>
+                <div style="font-size: 0.9rem; text-align: center; color: var(--text-muted); margin-top: 8px;">
+                  Stored value is actually: <span id="ieee-exact-val" style="color: #fff; font-family: var(--font-mono);">0.100000000000000005551115123126...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAB: MEMORY EXPLORER ================= -->
+        <section id="view-lab-valref" class="view-section">
+          <div class="content-grid" style="grid-template-columns: 1.2fr 1fr 1fr; gap: 24px;">
+            <!-- Left Panel: Code Editor & Controls -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Code Explorer</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+                Select an example preset or write your own JavaScript code below. Click <strong>Run Code</strong> to enter step-by-step visualization mode.
+              </p>
+              
+              <!-- Preset Selector -->
+              <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-dark); letter-spacing: 0.5px;">Example Presets</label>
+                <select id="memory-preset-select" class="coercion-select" style="width: 100%; padding: 10px;">
+                  <option value="primitive">Example 1: Primitive Copying</option>
+                  <option value="array">Example 2: Array References</option>
+                  <option value="object">Example 3: Object References</option>
+                  <option value="mutation">Example 4: Mutation Behavior</option>
+                </select>
+              </div>
+
+              <!-- Code editor text area / code viewer -->
+              <div class="code-editor-container" style="margin-bottom: 16px;">
+                <textarea id="memory-code-input" class="code-editor" style="height: 180px; resize: none;" spellcheck="false"></textarea>
+                <!-- Line highlight overlay (only visible when running) -->
+                <div id="memory-code-viewer" style="display: none;"></div>
+              </div>
+
+              <!-- Controls -->
+              <div class="sandbox-actions" style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button class="btn btn-secondary" id="btn-memory-reset">Reset</button>
+                <button class="btn btn-primary" id="btn-memory-run">Run Code</button>
+              </div>
+            </div>
+
+            <!-- Center Panel: Stack Memory -->
+            <div class="glass-panel sandbox-card" style="display: flex; flex-direction: column;">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Stack Memory</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+                Stores primitives and reference addresses. Fast access.
+              </p>
+              <div class="mem-stack" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start;">
+                <div class="mem-block-title" style="margin-bottom: 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-dark); letter-spacing: 1px; text-align: center;">Execution Frame Stack</div>
+                <div class="mem-cells" id="memory-stack-cells" style="min-height: 220px; justify-content: flex-start; overflow-y: auto;">
+                  <!-- Dynamically loaded Stack cells -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Heap Memory -->
+            <div class="glass-panel sandbox-card" style="display: flex; flex-direction: column;">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Heap Memory</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+                Stores objects, arrays, and functions. Dynamically allocated.
+              </p>
+              <div class="mem-heap" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start;">
+                <div class="mem-block-title" style="margin-bottom: 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-dark); letter-spacing: 1px; text-align: center;">Heap Allocation Table</div>
+                <div class="mem-cells" id="memory-heap-cells" style="min-height: 220px; justify-content: flex-start; overflow-y: auto;">
+                  <!-- Dynamically loaded Heap cells -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Panel: Step Controls & Explanation Timeline -->
+          <div class="glass-panel" style="margin-top: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <!-- Step navigation controls -->
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <button class="btn btn-secondary" id="btn-memory-prev" style="padding: 8px 16px;" disabled>Previous Step</button>
+                <span id="memory-step-indicator" style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--primary); font-weight: 700;">Step 0 / 0</span>
+                <button class="btn btn-primary" id="btn-memory-next" style="padding: 8px 16px;" disabled>Next Step</button>
+              </div>
+
+              <!-- Options and toggle switches -->
+              <div style="display: flex; align-items: center; gap: 24px;">
+                <!-- Advanced Toggle: Show Memory Addresses -->
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+                  <input type="checkbox" id="memory-addresses-toggle" style="width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer;" checked />
+                  <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);">Show Memory Addresses</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Explanation Area -->
+            <div class="console-output" id="memory-explanation-box" style="min-height: 80px; font-size: 0.95rem; border-color: var(--border-hover); padding: 16px;">
+              <div class="console-line system"><span class="console-prefix">></span>Simulator ready. Choose a preset or write code and click 'Run Code'.</div>
+            </div>
+
+            <!-- Canvas overlay SVG container for drawing arrows -->
+            <svg id="memory-arrows-svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; overflow: visible;"></svg>
+          </div>
+
+          <!-- Learning Comparison Card & Challenge Grid -->
+          <div class="content-grid" style="margin-top: 24px; grid-template-columns: 1.2fr 1fr; gap: 24px;">
+            <!-- Comparison Details -->
+            <div class="glass-panel sandbox-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Stack vs Heap Comparison</h3>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px;">
+                <div>
+                  <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px;">Primitive Values (Stack)</h4>
+                  <ul style="font-size: 0.85rem; color: var(--text-muted); padding-left: 16px; display: flex; flex-direction: column; gap: 8px;">
+                    <li>Stored directly inside variable's Stack memory slot.</li>
+                    <li>Copied by actual value (cloned independently).</li>
+                    <li>Includes: <code>number</code>, <code>string</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>symbol</code>.</li>
+                    <li>Fast access speed; fixed size allocation.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--secondary); margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px;">Reference Values (Heap)</h4>
+                  <ul style="font-size: 0.85rem; color: var(--text-muted); padding-left: 16px; display: flex; flex-direction: column; gap: 8px;">
+                    <li>Objects/arrays stored in the Heap memory pool.</li>
+                    <li>Stack variable only holds the <code>address pointer</code> (reference) to the Heap.</li>
+                    <li>Copied by reference (both variables share the same object).</li>
+                    <li>Includes: <code>object</code>, <code>array</code>, <code>function</code>.</li>
+                    <li>Dynamic size allocation.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Challenge Panel -->
+            <div class="glass-panel sandbox-card" id="memory-challenge-card">
+              <div class="sandbox-header">
+                <h3 class="sandbox-title">Mini Challenge</h3>
+              </div>
+              <div id="memory-challenge-content" style="margin-top: 10px; display: flex; flex-direction: column; gap: 12px;">
+                <p style="color: var(--text-main); font-size: 0.9rem; font-weight: 600; line-height: 1.5; margin: 0;">
+                  Predict the output of the following JavaScript code:
+                </p>
+                <pre style="background: var(--bg-glass-hover); padding: 12px; border-radius: var(--border-radius-sm); font-family: var(--font-mono); font-size: 0.85rem; border: 1px solid var(--border-color); color: var(--text-main);">const obj1 = { a: 1 };
+const obj2 = obj1;
+obj2.a = 5;
+
+console.log(obj1.a);</pre>
+                
+                <div class="quiz-options" style="display: flex; flex-direction: column; gap: 8px;">
+                  <button class="quiz-option memory-challenge-btn" data-val="1">
+                    <span>1</span>
+                  </button>
+                  <button class="quiz-option memory-challenge-btn" data-val="5">
+                    <span>5</span>
+                  </button>
+                  <button class="quiz-option memory-challenge-btn" data-val="undefined">
+                    <span>undefined</span>
+                  </button>
+                </div>
+                
+                <!-- Answer explanation -->
+                <div class="quiz-explanation" id="memory-challenge-explanation" style="margin-top: 8px;">
+                  <strong>Correct Answer: 5</strong><br/>
+                  Because objects are copied by reference, <code>obj1</code> and <code>obj2</code> point to the same memory block in the Heap. Modifying <code>obj2.a</code> mutates the shared object, so <code>obj1.a</code> also becomes <code>5</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAB: COERCION TREE ================= -->
+        <section id="view-lab-coercion" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Coercion Tree Evaluator</h2>
+                <div class="lecture-meta">Visual Lab • Equality & Coercion</div>
+              </div>
+              <div class="lecture-body">
+                <p>
+                  When you use the loose equality (<code>==</code>) operator, JavaScript performs <strong>type coercion</strong> to match the types before comparing.
+                </p>
+                <p>
+                  The Rules follow the <strong>Abstract Equality Comparison Algorithm</strong>:
+                </p>
+                <ol>
+                  <li>If types are the same, check value.</li>
+                  <li><code>null</code> is only loose-equal to <code>undefined</code>.</li>
+                  <li>If one is a String and the other a Number, convert String to Number.</li>
+                  <li>If one is a Boolean, convert Boolean to Number (<code>true -> 1</code>, <code>false -> 0</code>).</li>
+                  <li>If one is an Object and the other a Primitive, convert Object to Primitive.</li>
+                </ol>
+                <p>
+                  <strong>Select operands below</strong> to view a step-by-step tree breaking down the exact algorithm checks and conversions.
+                </p>
+              </div>
+            </div>
+            <div class="glass-panel coercion-container">
+              <div class="coercion-input-group">
+                <select id="coercion-left" class="coercion-select">
+                  <option value="[]">[] (Empty Array)</option>
+                  <option value="![]">![] (Not Empty Array)</option>
+                  <option value="0">0 (Number)</option>
+                  <option value="&quot;0&quot;">"0" (String)</option>
+                  <option value="false">false (Boolean)</option>
+                  <option value="true">true (Boolean)</option>
+                  <option value="null">null (Primitive)</option>
+                  <option value="undefined">undefined (Primitive)</option>
+                </select>
+                <select id="coercion-op" class="coercion-op-select">
+                  <option value="==">== (Loose)</option>
+                  <option value="===">=== (Strict)</option>
+                </select>
+                <select id="coercion-right" class="coercion-select">
+                  <option value="false">false (Boolean)</option>
+                  <option value="[]">[] (Empty Array)</option>
+                  <option value="![]">![] (Not Empty Array)</option>
+                  <option value="0">0 (Number)</option>
+                  <option value="&quot;0&quot;">"0" (String)</option>
+                  <option value="true">true (Boolean)</option>
+                  <option value="null">null (Primitive)</option>
+                  <option value="undefined">undefined (Primitive)</option>
+                </select>
+                <button class="btn btn-primary" id="btn-eval-coercion">Evaluate</button>
+              </div>
+
+              <!-- Coercion Execution Tree -->
+              <div class="coercion-tree-panel" id="coercion-tree">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAB: HOISTING & TDZ ================= -->
+        <section id="view-lab-hoist" class="view-section">
+          <div class="content-grid">
+            <div class="glass-panel lecture-card">
+              <div class="lecture-header">
+                <h2 class="lecture-title">Hoisting & TDZ Lifecycle</h2>
+                <div class="lecture-meta">Visual Lab • Variable Lifecycle</div>
+              </div>
+              <div class="lecture-body">
+                <p>
+                  <strong>Hoisting</strong> is JavaScript's behavior of putting variable declarations into memory during the compile phase before code execution.
+                </p>
+                <p>
+                  How different declarations behave:
+                </p>
+                <ul>
+                  <li><strong>var:</strong> Hoisted to the top of its scope and initialized as <code>undefined</code>. It can be accessed before declaration!</li>
+                  <li><strong>let & const:</strong> Hoisted but <strong>not initialized</strong>. They remain in the <strong>Temporal Dead Zone (TDZ)</strong>. Accessing them before declaration throws a <code>ReferenceError</code>.</li>
+                </ul>
+                <p>
+                  <strong>Use the controls on the right</strong> to step through the execution phases of hoisting live!
+                </p>
+                <div class="sandbox-actions" style="justify-content: flex-start; margin-top: 16px;">
+                  <button class="btn btn-primary" id="btn-hoist-prev">Back</button>
+                  <button class="btn btn-primary" id="btn-hoist-next">Next Step</button>
+                  <button class="btn btn-secondary" id="btn-hoist-reset">Reset</button>
+                </div>
+              </div>
+            </div>
+            <div class="glass-panel hoist-container">
+              <!-- Visual timeline of execution -->
+              <div class="hoist-timeline" id="hoist-timeline-steps">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- DevLabs Chatbot Widget -->
+    <div id="chat-widget" class="chat-widget">
+      <!-- Chat Trigger Floating Button -->
+      <button id="chat-trigger" class="chat-trigger" aria-label="Open DevLabs Chatbot">
+        <span class="chat-trigger-icon">💬</span>
+        <span class="chat-trigger-dot"></span>
+      </button>
+      
+      <!-- Chat Window -->
+      <div id="chat-window" class="chat-window glass-panel" style="display: none;">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar">AI</div>
+            <div>
+              <h4 class="chat-title">DevLabs Assistant</h4>
+              <span class="chat-status"><span class="status-dot"></span>Online</span>
+            </div>
+          </div>
+          <button id="chat-close-btn" class="chat-close-btn" aria-label="Close Chat">&times;</button>
+        </div>
+        
+        <div id="chat-messages" class="chat-messages">
+          <div class="chat-msg assistant">
+            <div class="msg-bubble">
+              Hi! I'm your DevLabs Assistant. Ask me anything about HTML, CSS, or JS! Here are some topics to get started:
+            </div>
+          </div>
+          <!-- Suggestion Chips -->
+          <div class="suggestion-chips">
+            <button class="chip-btn" data-query="box model">What is the CSS Box Model?</button>
+            <button class="chip-btn" data-query="hoisting">How does Hoisting work?</button>
+            <button class="chip-btn" data-query="let const var">Difference between let, const, and var?</button>
+            <button class="chip-btn" data-query="semantic tags">What are Semantic HTML tags?</button>
+            <button class="chip-btn" data-query="coercion">Explain Type Coercion in JS.</button>
+            <button class="chip-btn" data-query="tdz">What is the Temporal Dead Zone?</button>
+            <button class="chip-btn" data-query="float errors">Why does 0.1 + 0.2 equal 0.30000000000000004?</button>
+          </div>
+        </div>
+        
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Type your doubt here..." spellcheck="false" autocomplete="off" />
+          <button id="chat-send-btn" class="chat-send-btn" aria-label="Send Message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
